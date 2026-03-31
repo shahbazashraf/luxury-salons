@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cosmo Salon Lahore — Premium Bridal, Hair & Skincare Studio</title>
+<meta name="description" content="Lahore's most exclusive luxury salon. Bridal transformations, hair artistry, advanced skincare & VIP experiences. Limited availability — book your consultation today.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+<style>
+/* ========== RESET & BASE ========== */
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gold:#c9a96e;
+  --gold-light:#dfc9a0;
+  --dark:#0a0a0a;
+  --dark-card:#111111;
+  --dark-surface:#161616;
+  --cream:#f5f0e8;
+  --text-primary:#e8e4dc;
+  --text-secondary:#9a9590;
+  --serif:'Playfair Display',Georgia,serif;
+  --sans:'Inter',system-ui,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans);
+  background:var(--dark);
+  color:var(--text-primary);
+  line-height:1.6;
+  overflow-x:hidden;
+}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+
+/* ========== TYPOGRAPHY ========== */
+.heading-xl{font-family:var(--serif);font-size:clamp(2.5rem,5vw,4.5rem);font-weight:500;line-height:1.1;letter-spacing:-0.02em}
+.heading-lg{font-family:var(--serif);font-size:clamp(2rem,3.5vw,3rem);font-weight:500;line-height:1.2}
+.heading-md{font-family:var(--serif);font-size:clamp(1.3rem,2vw,1.75rem);font-weight:500}
+.subheading{font-size:0.8rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);font-weight:500}
+.body-text{font-size:1rem;color:var(--text-secondary);line-height:1.7;font-weight:300}
+.body-text-sm{font-size:0.9rem;color:var(--text-secondary);line-height:1.6;font-weight:300}
+
+/* ========== NAVIGATION ========== */
+nav{
+  position:fixed;top:0;width:100%;padding:0 clamp(20px,5vw,80px);
+  height:80px;display:flex;align-items:center;justify-content:space-between;
+  background:rgba(10,10,10,0.85);backdrop-filter:blur(20px);
+  z-index:1000;border-bottom:1px solid rgba(201,169,110,0.1);
+  transition:all 0.4s ease;
+}
+nav.scrolled{height:65px;background:rgba(10,10,10,0.95)}
+.nav-logo{
+  font-family:var(--serif);font-size:1.6rem;font-weight:500;
+  color:var(--gold);letter-spacing:0.05em;
+}
+.nav-logo span{font-weight:300;color:var(--text-secondary);font-size:0.75rem;display:block;letter-spacing:0.2em;text-transform:uppercase}
+.nav-links{display:flex;gap:35px;align-items:center}
+.nav-links a{font-size:0.8rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-secondary);transition:color 0.3s}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{
+  padding:10px 28px;border:1px solid var(--gold);color:var(--gold);
+  font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;
+  transition:all 0.3s;
+}
+.nav-cta:hover{background:var(--gold);color:var(--dark)}
+.nav-menu-btn{display:none;background:none;border:none;cursor:pointer;padding:8px}
+.nav-menu-btn span{display:block;width:24px;height:1.5px;background:var(--gold);margin:6px 0;transition:0.3s}
+
+/* ========== HERO ========== */
+.hero{
+  min-height:100vh;display:flex;align-items:center;
+  padding:120px clamp(20px,5vw,80px) 80px;
+  position:relative;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(135deg, rgba(10,10,10,0.92) 0%, rgba(10,10,10,0.7) 50%, rgba(10,10,10,0.85) 100%),
+    url('https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1920&q=80') center/cover no-repeat;
+  transform:scale(1.05);
+  animation:heroZoom 20s ease-in-out infinite alternate;
+}
+@keyframes heroZoom{from{transform:scale(1.05)}to{transform:scale(1.12)}}
+.hero-content{position:relative;z-index:2;max-width:700px}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:8px 20px;border:1px solid rgba(201,169,110,0.3);
+  margin-bottom:30px;font-size:0.72rem;letter-spacing:0.2em;
+  text-transform:uppercase;color:var(--gold);
+}
+.hero-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--gold);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+.hero h1{margin-bottom:24px}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero-desc{max-width:520px;margin-bottom:40px}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+
+/* ========== BUTTONS ========== */
+.btn-primary{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:16px 40px;background:var(--gold);color:var(--dark);
+  font-size:0.78rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;
+  border:none;cursor:pointer;transition:all 0.4s ease;position:relative;overflow:hidden;
+}
+.btn-primary::after{
+  content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent);
+  transition:left 0.5s;
+}
+.btn-primary:hover::after{left:100%}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(201,169,110,0.3)}
+.btn-secondary{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:16px 40px;border:1px solid rgba(201,169,110,0.4);
+  color:var(--gold);font-size:0.78rem;letter-spacing:0.15em;
+  text-transform:uppercase;transition:all 0.3s;cursor:pointer;background:transparent;
+}
+.btn-secondary:hover{border-color:var(--gold);background:rgba(201,169,110,0.08)}
+.btn-whatsapp{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:16px 40px;background:#25D366;color:#fff;
+  font-size:0.78rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;
+  border:none;cursor:pointer;transition:all 0.3s;
+}
+.btn-whatsapp:hover{background:#1fb855;transform:translateY(-2px);box-shadow:0 8px 25px rgba(37,211,102,0.3)}
+.btn-whatsapp svg{width:18px;height:18px;fill:currentColor}
+
+/* ========== SECTIONS ========== */
+.section{padding:clamp(60px,10vw,120px) clamp(20px,5vw,80px)}
+.section-header{text-align:center;max-width:600px;margin:0 auto 60px}
+.section-header .subheading{margin-bottom:16px}
+.section-header .heading-lg{margin-bottom:20px}
+.divider{width:60px;height:1px;background:var(--gold);margin:0 auto 20px}
+.section-dark{background:var(--dark-surface)}
+
+/* ========== SERVICES ========== */
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+  gap:24px;max-width:1200px;margin:0 auto;
+}
+.service-card{
+  position:relative;overflow:hidden;border-radius:2px;
+  background:var(--dark-card);border:1px solid rgba(255,255,255,0.04);
+  transition:all 0.5s ease;cursor:pointer;
+}
+.service-card:hover{border-color:rgba(201,169,110,0.2);transform:translateY(-4px)}
+.service-card-img{
+  position:relative;height:280px;overflow:hidden;
+}
+.service-card-img img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform 0.7s ease;
+}
+.service-card:hover .service-card-img img{transform:scale(1.08)}
+.service-card-img::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:50%;
+  background:linear-gradient(transparent,var(--dark-card));
+}
+.service-card-badge{
+  position:absolute;top:16px;right:16px;
+  padding:6px 14px;background:rgba(201,169,110,0.9);
+  color:var(--dark);font-size:0.65rem;letter-spacing:0.15em;
+  text-transform:uppercase;font-weight:600;z-index:2;
+}
+.service-card-body{padding:28px 28px 32px}
+.service-card-body h3{font-family:var(--serif);font-size:1.35rem;font-weight:500;margin-bottom:12px}
+.service-card-body p{font-size:0.88rem;color:var(--text-secondary);line-height:1.65;margin-bottom:20px}
+.service-price{
+  display:flex;align-items:baseline;gap:8px;
+  padding-top:16px;border-top:1px solid rgba(255,255,255,0.06);
+}
+.service-price .from{font-size:0.72rem;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.1em}
+.service-price .amount{font-family:var(--serif);font-size:1.2rem;color:var(--gold)}
+.service-cta{
+  display:inline-flex;align-items:center;gap:6px;
+  color:var(--gold);font-size:0.75rem;letter-spacing:0.12em;
+  text-transform:uppercase;margin-top:12px;transition:gap 0.3s;
+}
+.service-cta:hover{gap:12px}
+.service-cta svg{width:14px;height:14px}
+
+/* ========== BRIDAL SPOTLIGHT ========== */
+.bridal-section{
+  position:relative;overflow:hidden;
+  padding:clamp(80px,12vw,160px) clamp(20px,5vw,80px);
+}
+.bridal-bg{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(90deg, rgba(10,10,10,0.95) 0%, rgba(10,10,10,0.6) 50%, rgba(10,10,10,0.3) 100%),
+    url('https://images.unsplash.com/photo-1457972729786-0411a3b2b626?w=1600&q=80') center/cover no-repeat;
+}
+.bridal-content{position:relative;z-index:2;max-width:550px}
+.bridal-content .subheading{margin-bottom:16px}
+.bridal-content .heading-lg{margin-bottom:20px}
+.bridal-features{list-style:none;margin:30px 0 40px}
+.bridal-features li{
+  display:flex;align-items:flex-start;gap:12px;
+  padding:10px 0;font-size:0.9rem;color:var(--text-secondary);
+}
+.bridal-features li::before{
+  content:'';flex-shrink:0;width:20px;height:1px;
+  background:var(--gold);margin-top:10px;
+}
+.bridal-price-anchor{
+  display:inline-block;padding:16px 32px;
+  background:rgba(201,169,110,0.08);border:1px solid rgba(201,169,110,0.25);
+  margin-bottom:30px;
+}
+.bridal-price-anchor .label{font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-secondary)}
+.bridal-price-anchor .price{font-family:var(--serif);font-size:1.5rem;color:var(--gold);margin-top:4px}
+.bridal-price-anchor .note{font-size:0.75rem;color:var(--text-secondary);margin-top:4px}
+
+/* ========== TRANSFORMATION ========== */
+.transform-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:30px;max-width:1000px;margin:0 auto;
+}
+.transform-card{position:relative;overflow:hidden;border-radius:2px}
+.transform-card img{width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform 0.6s}
+.transform-card:hover img{transform:scale(1.04)}
+.transform-overlay{
+  position:absolute;bottom:0;left:0;right:0;padding:30px;
+  background:linear-gradient(transparent,rgba(10,10,10,0.9));
+}
+.transform-overlay .name{font-family:var(--serif);font-size:1.1rem;margin-bottom:4px}
+.transform-overlay .service{font-size:0.78rem;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase}
+
+/* ========== SOCIAL PROOF ========== */
+.stats-bar{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:20px;max-width:900px;margin:0 auto;
+  padding:60px 0;text-align:center;
+}
+.stat-item h3{font-family:var(--serif);font-size:clamp(2rem,4vw,3rem);color:var(--gold);font-weight:400}
+.stat-item p{font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-secondary);margin-top:8px}
+
+.reviews-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:24px;max-width:1000px;margin:0 auto;
+}
+.review-card{
+  padding:36px;background:var(--dark-card);
+  border:1px solid rgba(255,255,255,0.04);
+  transition:border-color 0.3s;
+}
+.review-card:hover{border-color:rgba(201,169,110,0.15)}
+.review-stars{color:var(--gold);font-size:0.85rem;letter-spacing:4px;margin-bottom:20px}
+.review-text{font-family:var(--serif);font-style:italic;font-size:1.05rem;line-height:1.7;margin-bottom:24px;color:var(--text-primary)}
+.review-author{display:flex;align-items:center;gap:14px}
+.review-author-avatar{
+  width:44px;height:44px;border-radius:50%;
+  background:var(--gold);display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:1.1rem;color:var(--dark);font-weight:500;
+}
+.review-author-info .name{font-size:0.88rem;font-weight:500}
+.review-author-info .detail{font-size:0.75rem;color:var(--text-secondary)}
+
+/* ========== GALLERY ========== */
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  grid-template-rows:repeat(2,250px);
+  gap:8px;
+}
+.gallery-grid .g-item{overflow:hidden;position:relative}
+.gallery-grid .g-item img{width:100%;height:100%;object-fit:cover;transition:transform 0.6s}
+.gallery-grid .g-item:hover img{transform:scale(1.06)}
+.gallery-grid .g-item:first-child{grid-row:span 2}
+.gallery-grid .g-item:nth-child(4){grid-column:span 2}
+
+/* ========== BOOKING CTA ========== */
+.booking-section{
+  text-align:center;
+  padding:clamp(80px,12vw,140px) clamp(20px,5vw,80px);
+  position:relative;overflow:hidden;
+}
+.booking-section::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at center, rgba(201,169,110,0.06) 0%, transparent 70%);
+}
+.booking-content{position:relative;z-index:2;max-width:600px;margin:0 auto}
+.booking-content .heading-lg{margin-bottom:16px}
+.booking-content .body-text{margin-bottom:12px}
+.booking-urgency{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:10px 24px;border:1px solid rgba(201,169,110,0.2);
+  margin-bottom:36px;font-size:0.78rem;color:var(--gold);
+}
+.booking-urgency .dot{width:6px;height:6px;border-radius:50%;background:#e74c3c;animation:pulse 1.5s infinite}
+.booking-steps{
+  display:flex;justify-content:center;gap:40px;
+  margin-top:50px;padding-top:50px;
+  border-top:1px solid rgba(255,255,255,0.05);
+}
+.booking-step{text-align:center;max-width:160px}
+.booking-step .num{
+  width:36px;height:36px;border-radius:50%;
+  border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:0.9rem;color:var(--gold);
+  margin:0 auto 12px;
+}
+.booking-step .step-title{font-size:0.82rem;font-weight:500;margin-bottom:4px}
+.booking-step .step-desc{font-size:0.75rem;color:var(--text-secondary)}
+
+/* ========== FLOATING WHATSAPP ========== */
+.wa-float{
+  position:fixed;bottom:28px;right:28px;z-index:999;
+  display:flex;align-items:center;gap:10px;
+  padding:14px 24px;background:#25D366;color:#fff;
+  border-radius:50px;font-size:0.82rem;font-weight:600;
+  box-shadow:0 4px 20px rgba(37,211,102,0.4);
+  transition:all 0.3s;letter-spacing:0.03em;
+}
+.wa-float:hover{transform:translateY(-3px);box-shadow:0 8px 30px rgba(37,211,102,0.5)}
+.wa-float svg{width:20px;height:20px;fill:currentColor}
+
+/* ========== FOOTER ========== */
+footer{
+  padding:60px clamp(20px,5vw,80px) 30px;
+  border-top:1px solid rgba(255,255,255,0.05);
+}
+.footer-top{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  flex-wrap:wrap;gap:40px;margin-bottom:50px;
+}
+.footer-brand .nav-logo{margin-bottom:12px}
+.footer-brand p{font-size:0.85rem;color:var(--text-secondary);max-width:280px}
+.footer-col h4{
+  font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:16px;
+}
+.footer-col a{display:block;font-size:0.88rem;color:var(--text-secondary);padding:4px 0;transition:color 0.3s}
+.footer-col a:hover{color:var(--gold)}
+.footer-bottom{
+  text-align:center;padding-top:30px;
+  border-top:1px solid rgba(255,255,255,0.04);
+  font-size:0.78rem;color:var(--text-secondary);
+}
+
+/* ========== MARQUEE ========== */
+.marquee-wrap{
+  overflow:hidden;padding:20px 0;
+  border-top:1px solid rgba(255,255,255,0.04);
+  border-bottom:1px solid rgba(255,255,255,0.04);
+}
+.marquee{
+  display:flex;gap:60px;
+  animation:marquee 30s linear infinite;
+  white-space:nowrap;
+}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marquee span{
+  font-family:var(--serif);font-size:clamp(1rem,2vw,1.4rem);
+  color:rgba(255,255,255,0.08);font-style:italic;
+}
+.marquee span::after{content:' \2022 ';color:rgba(201,169,110,0.2);margin-left:60px}
+
+/* ========== RESPONSIVE ========== */
+@media(max-width:900px){
+  .nav-links{display:none}
+  .nav-menu-btn{display:block}
+  .nav-links.open{
+    display:flex;flex-direction:column;
+    position:absolute;top:80px;left:0;right:0;
+    background:rgba(10,10,10,0.97);padding:30px;
+    border-bottom:1px solid rgba(201,169,110,0.1);
+  }
+  .hero-actions{flex-direction:column;align-items:flex-start}
+  .stats-bar{grid-template-columns:repeat(2,1fr);gap:30px}
+  .gallery-grid{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(3,200px)}
+  .gallery-grid .g-item:first-child{grid-row:span 1}
+  .gallery-grid .g-item:nth-child(4){grid-column:span 1}
+  .booking-steps{flex-direction:column;align-items:center;gap:30px}
+  .footer-top{flex-direction:column}
+  .bridal-bg{background-position:center right}
+}
+@media(max-width:500px){
+  .services-grid{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:1fr;grid-template-rows:auto}
+  .gallery-grid .g-item{height:220px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ========== NAVIGATION ========== -->
+<nav id="navbar">
+  <div class="nav-logo">Cosmo<span>Luxury Salon &bull; Lahore</span></div>
+  <div class="nav-links" id="navLinks">
+    <a href="#services">Services</a>
+    <a href="#bridal">Bridal</a>
+    <a href="#transformations">Results</a>
+    <a href="#reviews">Reviews</a>
+    <a href="https://wa.me/923450084262?text=Hi%20Cosmo%20Salon%2C%20I%E2%80%99d%20like%20to%20book%20a%20consultation%20for%20your%20premium%20services." class="nav-cta">Book Consultation</a>
+  </div>
+  <button class="nav-menu-btn" id="menuBtn" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ========== HERO ========== -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content" data-aos="fade-up" data-aos-duration="1200">
+    <div class="hero-badge">Now accepting April bookings</div>
+    <h1 class="heading-xl">Where <em>Luxury</em> Meets Transformation</h1>
+    <p class="body-text hero-desc">Lahore's most exclusive beauty destination. From bridal masterpieces to signature hair transformations — every visit is crafted for women who refuse to settle for ordinary.</p>
+    <div class="hero-actions">
+      <a href="https://wa.me/923450084262?text=Hi%20Cosmo%20Salon%2C%20I%E2%80%99d%20like%20to%20schedule%20a%20VIP%20consultation." class="btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Book VIP Consultation
+      </a>
+      <a href="#services" class="btn-secondary">Explore Services &darr;</a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== MARQUEE ========== -->
+<div class="marquee-wrap">
+  <div class="marquee">
+    <span>Bridal Couture</span><span>Hair Artistry</span><span>Skin Revival</span><span>VIP Styling</span><span>Nail Atelier</span><span>Luxury Facials</span>
+    <span>Bridal Couture</span><span>Hair Artistry</span><span>Skin Revival</span><span>VIP Styling</span><span>Nail Atelier</span><span>Luxury Facials</span>
+  </div>
+</div>
+
+<!-- ========== SERVICES ========== -->
+<section class="section" id="services">
+  <div class="section-header" data-aos="fade-up">
+    <p class="subheading">Curated Experiences</p>
+    <h2 class="heading-lg">Premium Services</h2>
+    <div class="divider"></div>
+    <p class="body-text">Each service is a bespoke experience — designed not just to enhance your appearance, but to transform how you feel.</p>
+  </div>
+
+  <div class="services-grid">
+
+    <!-- Service 1: Signature Hair Transformation -->
+    <div class="service-card" data-aos="fade-up" data-aos-delay="0">
+      <div class="service-card-img">
+        <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=800&q=80" alt="Signature Hair Transformation" loading="lazy">
+        <span class="service-card-badge">Most Popular</span>
+      </div>
+      <div class="service-card-body">
+        <h3>Signature Hair Transformation</h3>
+        <p>A complete reinvention — precision cutting, dimensional colour, and luxury finishing that turns heads and builds unshakable confidence.</p>
+        <div class="service-price">
+          <span class="from">Starting from</span>
+          <span class="amount">PKR 8,000</span>
+        </div>
+        <a href="https://wa.me/923450084262?text=Hi%2C%20I%E2%80%99m%20interested%20in%20a%20Signature%20Hair%20Transformation.%20Can%20I%20book%20a%20consultation%3F" class="service-cta">
+          Enquire Now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Service 2: Bridal Couture Package -->
+    <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+      <div class="service-card-img">
+        <img src="https://images.unsplash.com/photo-1457972729786-0411a3b2b626?w=800&q=80" alt="Bridal Couture Package" loading="lazy">
+        <span class="service-card-badge">Premium</span>
+      </div>
+      <div class="service-card-body">
+        <h3>Bridal Couture Package</h3>
+        <p>Your most photographed day deserves the most masterful artistry. Full bridal makeover including trial, styling, and on-location touch-ups.</p>
+        <div class="service-price">
+          <span class="from">Packages from</span>
+          <span class="amount">PKR 45,000</span>
+        </div>
+        <a href="https://wa.me/923450084262?text=Hi%2C%20I%E2%80%99m%20planning%20my%20wedding%20and%20would%20love%20to%20discuss%20the%20Bridal%20Couture%20Package.%20My%20wedding%20date%20is%20____." class="service-cta">
+          Enquire Now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Service 3: Luminous Skin Revival -->
+    <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+      <div class="service-card-img">
+        <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=800&q=80" alt="Luminous Skin Revival" loading="lazy">
+      </div>
+      <div class="service-card-body">
+        <h3>Luminous Skin Revival</h3>
+        <p>Clinical-grade facials and skin treatments that deliver visible radiance. HydraFacial, chemical peels, and bespoke skin programs.</p>
+        <div class="service-price">
+          <span class="from">Starting from</span>
+          <span class="amount">PKR 5,000</span>
+        </div>
+        <a href="https://wa.me/923450084262?text=Hi%2C%20I%E2%80%99d%20like%20to%20learn%20more%20about%20your%20Skin%20Revival%20treatments." class="service-cta">
+          Enquire Now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Service 4: VIP Styling Atelier -->
+    <div class="service-card" data-aos="fade-up" data-aos-delay="0">
+      <div class="service-card-img">
+        <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=800&q=80" alt="VIP Styling Atelier" loading="lazy">
+        <span class="service-card-badge">Exclusive</span>
+      </div>
+      <div class="service-card-body">
+        <h3>VIP Styling Atelier</h3>
+        <p>Private styling sessions for events, photoshoots, and special occasions. Personal consultation, outfit coordination, and red-carpet-ready finishing.</p>
+        <div class="service-price">
+          <span class="from">Starting from</span>
+          <span class="amount">PKR 15,000</span>
+        </div>
+        <a href="https://wa.me/923450084262?text=Hi%2C%20I%E2%80%99m%20interested%20in%20a%20VIP%20Styling%20session%20for%20an%20upcoming%20event." class="service-cta">
+          Enquire Now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Service 5: Nail Artistry Studio -->
+    <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+      <div class="service-card-img">
+        <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=800&q=80" alt="Nail Artistry Studio" loading="lazy">
+      </div>
+      <div class="service-card-body">
+        <h3>Nail Artistry Studio</h3>
+        <p>Luxury nail art, gel extensions, and Japanese manicure techniques. Every detail perfected — because elegance lives in the details.</p>
+        <div class="service-price">
+          <span class="from">Starting from</span>
+          <span class="amount">PKR 3,000</span>
+        </div>
+        <a href="https://wa.me/923450084262?text=Hi%2C%20I%E2%80%99d%20like%20to%20book%20a%20Nail%20Artistry%20session." class="service-cta">
+          Enquire Now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Service 6: Keratin & Hair Repair Clinic -->
+    <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+      <div class="service-card-img">
+        <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=800&q=80" alt="Keratin & Hair Repair Clinic" loading="lazy">
+      </div>
+      <div class="service-card-body">
+        <h3>Keratin & Hair Repair Clinic</h3>
+        <p>Restore damaged hair to silk-like perfection. Brazilian keratin, Olaplex treatments, and deep conditioning therapies for lasting transformation.</p>
+        <div class="service-price">
+          <span class="from">Starting from</span>
+          <span class="amount">PKR 10,000</span>
+        </div>
+        <a href="https://wa.me/923450084262?text=Hi%2C%20I%E2%80%99m%20interested%20in%20your%20Keratin%20%26%20Hair%20Repair%20treatments." class="service-cta">
+          Enquire Now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ========== BRIDAL SPOTLIGHT ========== -->
+<section class="bridal-section" id="bridal">
+  <div class="bridal-bg"></div>
+  <div class="bridal-content" data-aos="fade-right" data-aos-duration="1000">
+    <p class="subheading">The Bridal Experience</p>
+    <h2 class="heading-lg">Your Wedding Deserves Nothing Less Than Perfection</h2>
+    <p class="body-text" style="margin-top:16px">Every bride is unique. Our senior artists craft a look that honours your personality, complements your outfit, and photographs flawlessly from every angle.</p>
+    <ul class="bridal-features">
+      <li>Dedicated bridal consultation & trial session (2 weeks before)</li>
+      <li>Premium international cosmetics (Charlotte Tilbury, NARS, Pat McGrath)</li>
+      <li>On-location artist for ceremony & reception touch-ups</li>
+      <li>Complimentary mehndi-day styling for the bride</li>
+      <li>Priority scheduling — guaranteed no double-bookings</li>
+    </ul>
+    <div class="bridal-price-anchor">
+      <div class="label">Signature Bridal Experience</div>
+      <div class="price">PKR 45,000 – 120,000</div>
+      <div class="note">Includes trial + wedding day + reception</div>
+    </div>
+    <a href="https://wa.me/923450084262?text=Hi%20Cosmo%20Salon!%20I%E2%80%99m%20a%20bride-to-be%20and%20I%E2%80%99d%20love%20to%20discuss%20the%20Bridal%20Couture%20Package.%20My%20wedding%20date%20is%20____%20and%20my%20budget%20range%20is%20____." class="btn-primary">
+      Schedule Bridal Consultation
+    </a>
+  </div>
+</section>
+
+<!-- ========== TRANSFORMATIONS / SOCIAL PROOF ========== -->
+<section class="section section-dark" id="transformations">
+  <div class="section-header" data-aos="fade-up">
+    <p class="subheading">Real Results</p>
+    <h2 class="heading-lg">Client Transformations</h2>
+    <div class="divider"></div>
+    <p class="body-text">See what's possible when artistry meets expertise. These are real clients, real transformations.</p>
+  </div>
+
+  <div class="transform-grid">
+    <div class="transform-card" data-aos="fade-up">
+      <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=800&q=80" alt="Client transformation" loading="lazy">
+      <div class="transform-overlay">
+        <p class="name">Ayesha R.</p>
+        <p class="service">Bridal Couture Package</p>
+      </div>
+    </div>
+    <div class="transform-card" data-aos="fade-up" data-aos-delay="100">
+      <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=800&q=80" alt="Client transformation" loading="lazy">
+      <div class="transform-overlay">
+        <p class="name">Sana M.</p>
+        <p class="service">Signature Hair Transformation</p>
+      </div>
+    </div>
+    <div class="transform-card" data-aos="fade-up" data-aos-delay="200">
+      <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=800&q=80" alt="Client transformation" loading="lazy">
+      <div class="transform-overlay">
+        <p class="name">Fatima K.</p>
+        <p class="service">Luminous Skin Revival</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== STATS ========== -->
+<section class="section">
+  <div class="stats-bar" data-aos="fade-up">
+    <div class="stat-item">
+      <h3 id="statClients">2,500+</h3>
+      <p>Happy Clients</p>
+    </div>
+    <div class="stat-item">
+      <h3>4.9 / 5</h3>
+      <p>Google Rating</p>
+    </div>
+    <div class="stat-item">
+      <h3>800+</h3>
+      <p>Brides Styled</p>
+    </div>
+    <div class="stat-item">
+      <h3>12+</h3>
+      <p>Years of Artistry</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== REVIEWS ========== -->
+<section class="section section-dark" id="reviews">
+  <div class="section-header" data-aos="fade-up">
+    <p class="subheading">Client Voices</p>
+    <h2 class="heading-lg">What Our Clients Say</h2>
+    <div class="divider"></div>
+  </div>
+
+  <div class="reviews-grid">
+    <div class="review-card" data-aos="fade-up">
+      <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p class="review-text">"I walked in nervous about my wedding look and walked out feeling like a queen. The trial session alone was worth every rupee. My photos still get compliments two years later."</p>
+      <div class="review-author">
+        <div class="review-author-avatar">A</div>
+        <div class="review-author-info">
+          <p class="name">Ayesha Raza</p>
+          <p class="detail">Bridal Client &bull; DHA, Lahore</p>
+        </div>
+      </div>
+    </div>
+    <div class="review-card" data-aos="fade-up" data-aos-delay="100">
+      <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p class="review-text">"Cosmo is not just a salon — it's an experience. The keratin treatment completely saved my hair after years of damage. The team genuinely cares about results, not just quick fixes."</p>
+      <div class="review-author">
+        <div class="review-author-avatar">S</div>
+        <div class="review-author-info">
+          <p class="name">Sana Malik</p>
+          <p class="detail">Regular Client &bull; Gulberg</p>
+        </div>
+      </div>
+    </div>
+    <div class="review-card" data-aos="fade-up" data-aos-delay="200">
+      <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p class="review-text">"I've been to salons across Dubai and London, and Cosmo genuinely competes at that level. The attention to detail, the products they use, the ambiance — it's world-class."</p>
+      <div class="review-author">
+        <div class="review-author-avatar">M</div>
+        <div class="review-author-info">
+          <p class="name">Mehreen Shah</p>
+          <p class="detail">VIP Styling Client &bull; Model Town</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== GALLERY ========== -->
+<section class="section">
+  <div class="section-header" data-aos="fade-up">
+    <p class="subheading">Our World</p>
+    <h2 class="heading-lg">Inside Cosmo Salon</h2>
+    <div class="divider"></div>
+  </div>
+
+  <div class="gallery-grid" data-aos="fade-up">
+    <div class="g-item"><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=800&q=80" alt="Salon interior" loading="lazy"></div>
+    <div class="g-item"><img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=800&q=80" alt="Styling session" loading="lazy"></div>
+    <div class="g-item"><img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=800&q=80" alt="Skincare treatment" loading="lazy"></div>
+    <div class="g-item"><img src="https://images.unsplash.com/photo-1457972729786-0411a3b2b626?w=800&q=80" alt="Bridal preparation" loading="lazy"></div>
+    <div class="g-item"><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=800&q=80" alt="Nail artistry" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- ========== BOOKING CTA ========== -->
+<section class="booking-section" id="booking">
+  <div class="booking-content" data-aos="fade-up">
+    <p class="subheading">Your Transformation Awaits</p>
+    <h2 class="heading-lg">Ready to Experience the Difference?</h2>
+    <p class="body-text">Our calendar fills up fast — especially for bridal and weekend slots. Secure your preferred date today.</p>
+    <div class="booking-urgency">
+      <span class="dot"></span>
+      <span id="urgencyText">Only 3 premium slots remaining this week</span>
+    </div>
+    <a href="https://wa.me/923450084262?text=Hi%20Cosmo%20Salon%2C%20I%E2%80%99d%20like%20to%20book%20an%20appointment.%20I%E2%80%99m%20interested%20in%20____%20service." class="btn-whatsapp">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Book on WhatsApp
+    </a>
+
+    <div class="booking-steps">
+      <div class="booking-step">
+        <div class="num">1</div>
+        <p class="step-title">Message Us</p>
+        <p class="step-desc">Tap the button & send a quick WhatsApp message</p>
+      </div>
+      <div class="booking-step">
+        <div class="num">2</div>
+        <p class="step-title">Free Consultation</p>
+        <p class="step-desc">We'll understand your needs and recommend the perfect service</p>
+      </div>
+      <div class="booking-step">
+        <div class="num">3</div>
+        <p class="step-title">Your Transformation</p>
+        <p class="step-desc">Visit the salon, relax, and let our artists work their magic</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="nav-logo">Cosmo<span>Luxury Salon &bull; Lahore</span></div>
+      <p style="margin-top:12px">Lahore's premier luxury salon experience. Where every detail is crafted for perfection.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <a href="#services">Hair Transformation</a>
+      <a href="#bridal">Bridal Packages</a>
+      <a href="#services">Skin Treatments</a>
+      <a href="#services">VIP Styling</a>
+    </div>
+    <div class="footer-col">
+      <h4>Visit Us</h4>
+      <a href="#">DHA Phase 5, Lahore</a>
+      <a href="tel:+923450084262">+92 345 0084262</a>
+      <a href="#">Mon – Sun: 10 AM – 9 PM</a>
+    </div>
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <a href="#">Instagram</a>
+      <a href="#">Facebook</a>
+      <a href="https://wa.me/923450084262">WhatsApp</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2026 Cosmo Salon. All rights reserved. &bull; Crafted with precision in Lahore.
+  </div>
+</footer>
+
+<!-- ========== FLOATING WHATSAPP ========== -->
+<a href="https://wa.me/923450084262?text=Hi%20Cosmo%20Salon%2C%20I%E2%80%99d%20like%20to%20book%20an%20appointment." class="wa-float" aria-label="Book on WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  Book Now
+</a>
+
+<!-- ========== SCRIPTS ========== -->
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+// Initialize AOS
+AOS.init({duration:900,once:true,offset:80});
+
+// Navbar scroll effect
+const navbar=document.getElementById('navbar');
+window.addEventListener('scroll',()=>{
+  navbar.classList.toggle('scrolled',window.scrollY>50);
+});
+
+// Mobile menu toggle
+const menuBtn=document.getElementById('menuBtn');
+const navLinks=document.getElementById('navLinks');
+menuBtn.addEventListener('click',()=>{
+  navLinks.classList.toggle('open');
+});
+
+// Close mobile menu on link click
+navLinks.querySelectorAll('a').forEach(a=>{
+  a.addEventListener('click',()=>navLinks.classList.remove('open'));
+});
+
+// Dynamic urgency text
+const urgencyTexts=[
+  'Only 3 premium slots remaining this week',
+  'April bridal calendar is filling up fast',
+  '2 VIP evening slots left this weekend'
+];
+let urgencyIdx=0;
+const urgencyEl=document.getElementById('urgencyText');
+if(urgencyEl){
+  setInterval(()=>{
+    urgencyIdx=(urgencyIdx+1)%urgencyTexts.length;
+    urgencyEl.style.opacity=0;
+    setTimeout(()=>{
+      urgencyEl.textContent=urgencyTexts[urgencyIdx];
+      urgencyEl.style.opacity=1;
+    },300);
+  },5000);
+  urgencyEl.style.transition='opacity 0.3s';
+}
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const target=document.querySelector(a.getAttribute('href'));
+    if(target){e.preventDefault();target.scrollIntoView({behavior:'smooth',block:'start'});}
+  });
+});
+</script>
+
+</body>
+</html>
